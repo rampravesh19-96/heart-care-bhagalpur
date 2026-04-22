@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Heart Care – Dr. Pranav Kumar
 
-## Getting Started
+Static owner-demo website for a private cardiology-focused clinic in Adampur,
+Bhagalpur.
 
-First, run the development server:
+## Folder Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```txt
+heart-care-bhagalpur/
+  next.config.ts
+  package.json
+  public/
+    images/
+      hero/
+        heart-care-main.jpg
+      gallery/
+        clinic-1.jpg
+        clinic-2.jpg
+        clinic-3.jpg
+  src/
+    app/
+      about/page.tsx
+      contact/page.tsx
+      gallery/page.tsx
+      services/page.tsx
+      globals.css
+      layout.tsx
+      page.tsx
+    components/
+      ButtonLink.tsx
+      ContactPanel.tsx
+      Footer.tsx
+      GalleryGrid.tsx
+      Header.tsx
+      PageHero.tsx
+      Section.tsx
+      ServiceCard.tsx
+      StickyCta.tsx
+    content/
+      clinic.ts
+      cta.ts
+      gallery.ts
+      navigation.ts
+      pageCopy.ts
+      services.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then open the local URL printed by Next.js.
 
-## Learn More
+## Build Static Export
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The project uses `output: "export"` in `next.config.ts`, so the static export is
+written to `out/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where To Edit Content
 
-## Deploy on Vercel
+- Clinic name, location, timings, phone, and optional doctor credentials:
+  `src/content/clinic.ts`
+- Phone CTA: derived from `src/content/clinic.ts`
+- Services and facility cards: `src/content/services.ts`
+- Gallery image list and hero image: `src/content/gallery.ts`
+- Navigation: `src/content/navigation.ts`
+- Page copy: `src/content/pageCopy.ts`
+- CTA labels and links: `src/content/cta.ts`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Where To Update Phone
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Edit `phone` and `phoneLabel` in `src/content/clinic.ts`.
+
+If `phone` is blank, call buttons are hidden or replaced with a non-phone CTA.
+
+## Where To Update Exact Address
+
+Edit `addressSignal` and `fullAddress` in `src/content/clinic.ts`.
+
+Use owner-approved wording before final launch. The page components render these
+values from config and do not hardcode uncertain address details.
+
+## Where To Update Services
+
+Edit `src/content/services.ts`.
+
+Each service has an `enabled` flag. Set `enabled: false` to remove an
+unconfirmed service from the homepage and services page without changing page
+code.
+
+## Where To Replace Images
+
+Replace these local files with owner-approved originals:
+
+- `public/images/hero/heart-care-main.jpg`
+- `public/images/gallery/clinic-1.jpg`
+- `public/images/gallery/clinic-2.jpg`
+- `public/images/gallery/clinic-3.jpg`
+
+Then update alt text or titles in `src/content/gallery.ts` if needed.
+
+## Awaiting Owner Confirmation
+
+The following details are intentionally configurable and should be confirmed
+before final launch:
+
+- Phone number
+- Services/facilities: Consultation, ECG, ECHO, TMT, Holter, Pacemaker support
+- Doctor qualifications
+- Hospital affiliations
+- Any exact years of experience
+- Any awards, reviews, or claims of ranking
+- Final owner-approved clinic photos
+- Final exact address wording
+- Current availability of advanced services/facilities
+
+No backend, CMS, database, auth, or API dependency is used for rendering.
